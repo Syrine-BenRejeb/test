@@ -1,0 +1,39 @@
+<?php
+$host = "172.24.72.2";
+$db   = "labdb";
+$user = "webapp";
+$pass = "WebPass123!";
+
+try {
+    $dsn = "mysql:host=$host;dbname=$db;charset=utf8";
+    $pdo = new PDO($dsn, $user, $pass);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $stmt = $pdo->query("SELECT * FROM employees");
+
+    echo "<h1>Liste des employés</h1>";
+    echo "<table border='1' cellpadding='5'>";
+    echo "<tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Poste</th>
+            <th>Salaire</th>
+          </tr>";
+
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        echo "<tr>";
+        echo "<td>".$row["id"]."</td>";
+        echo "<td>".$row["nom"]."</td>";
+        echo "<td>".$row["prenom"]."</td>";
+        echo "<td>".$row["poste"]."</td>";
+        echo "<td>".$row["salaire"]."</td>";
+        echo "</tr>";
+    }
+
+    echo "</table>";
+
+} catch (PDOException $e) {
+    echo "Erreur connexion BD : " . $e->getMessage();
+}
+?>
